@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StreetWars V2 — Pitch Deck</title>
+  
+  <!-- Premium Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              cobalt: '#3B82F6',
+              crimson: '#EF4444',
+              forest: '#10B981',
+              violet: '#8B5CF6',
+              jaipurPink: '#EC4899',
+              darkBg: '#090D1A',
+              cardBg: '#111827',
+            }
+          },
+          animation: {
+            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'float': 'float 6s ease-in-out infinite',
+            'glow': 'glow 2s ease-in-out infinite alternate',
+          }
+        }
+      }
+    }
+  </script>
+  
+  <style>
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(2deg); }
+    }
+    .animate-float {
+      animation: float 6s ease-in-out infinite;
+    }
+    
+    body {
+      background-color: #040712;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow: hidden;
+    }
+    
+    /* Custom Scrollbar for slide content */
+    .custom-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.02);
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 2px;
+    }
+
+    /* Premium Glassmorphism */
+    .glass-panel {
+      background: rgba(17, 24, 39, 0.6);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    }
+    
+    .glass-card {
+      background: rgba(31, 41, 55, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    
+    .glass-card:hover {
+      background: rgba(31, 41, 55, 0.5);
+      border-color: rgba(59, 130, 246, 0.3);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(59, 130, 246, 0.1);
+    }
+
+    /* Slider Container */
+    .slides-container {
+      display: flex;
+      width: 400%;
+      height: 100%;
+      transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+    }
+    
+    .slide-page {
+      width: 25%;
+      height: 100%;
+      flex-shrink: 0;
+    }
+
+    /* Neon Accent Text */
+    .gradient-text-jaipur {
+      background: linear-gradient(135deg, #FF6B6B 0%, #EC4899 50%, #8B5CF6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .gradient-text-cobalt {
+      background: linear-gradient(135deg, #60A5FA 0%, #3B82F6 50%, #1D4ED8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .gradient-text-emerald {
+      background: linear-gradient(135deg, #34D399 0%, #059669 50%, #047857 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Active State Glow Indicators */
+    .indicator-bar {
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .indicator-bar.active {
+      background: linear-gradient(90deg, #3B82F6, #EC4899);
+      box-shadow: 0 0 10px rgba(236, 72, 153, 0.5);
+      width: 2.5rem;
+    }
+    
+    /* Custom Hexagon background decoration */
+    .hex-bg {
+      background-image: radial-gradient(rgba(59, 130, 246, 0.05) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+  </style>
+</head>
+<body class="h-screen w-screen flex flex-col justify-between overflow-hidden relative select-none">
+
+  <!-- Interactive Dynamic Aurora backgrounds -->
+  <div class="absolute top-[-20%] left-[-10%] w-[60vw] h-[60vw] rounded-full bg-brand-jaipurPink/10 blur-[150px] pointer-events-none animate-pulse-slow"></div>
+  <div class="absolute bottom-[-20%] right-[-10%] w-[50vw] h-[50vw] rounded-full bg-brand-cobalt/10 blur-[150px] pointer-events-none animate-pulse-slow" style="animation-delay: 2s;"></div>
+  <div class="absolute top-[30%] left-[40%] w-[30vw] h-[30vw] rounded-full bg-brand-violet/5 blur-[120px] pointer-events-none"></div>
+
+  <!-- Decorative Hex Grid Overlay -->
+  <div class="absolute inset-0 hex-bg opacity-70 pointer-events-none"></div>
+
+  <!-- Top Navigation Header -->
+  <header class="w-full px-8 py-5 flex justify-between items-center z-30 border-b border-white/5 bg-[#040712]/60 backdrop-blur-md">
+    <div class="flex items-center space-x-3.5">
+      <!-- Animated Running Icon Container -->
+      <div class="relative group">
+        <div class="absolute -inset-1 rounded-xl bg-gradient-to-r from-brand-jaipurPink to-brand-cobalt opacity-75 blur-sm group-hover:opacity-100 transition duration-1000 group-hover:duration-200 animate-tilt"></div>
+        <div class="relative w-11 h-11 rounded-xl bg-slate-950 flex items-center justify-center border border-white/10 shadow-2xl">
+          <i class="fa-solid fa-person-running text-transparent bg-clip-text bg-gradient-to-r from-brand-jaipurPink to-brand-cobalt text-xl"></i>
+        </div>
+      </div>
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="font-display font-black text-xl tracking-wide text-white">STREETWARS</span>
+          <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-brand-jaipurPink/10 border border-brand-jaipurPink/20 text-brand-jaipurPink uppercase tracking-widest">V2</span>
+        </div>
+        <span class="text-[10px] block text-slate-400 font-semibold tracking-widest mt-[-2px]">REAL-TIME TURF CONQUEST · JAIPUR</span>
+      </div>
+    </div>
+
+    <!-- Active Indicator Bar of Progress -->
+    <div class="flex items-center space-x-2">
+      <div onclick="goToSlide(1)" class="indicator-bar cursor-pointer h-1.5 w-6 rounded-full bg-slate-800 active" id="dot-1"></div>
+      <div onclick="goToSlide(2)" class="indicator-bar cursor-pointer h-1.5 w-6 rounded-full bg-slate-800" id="dot-2"></div>
+      <div onclick="goToSlide(3)" class="indicator-bar cursor-pointer h-1.5 w-6 rounded-full bg-slate-800" id="dot-3"></div>
+      <div onclick="goToSlide(4)" class="indicator-bar cursor-pointer h-1.5 w-6 rounded-full bg-slate-800" id="dot-4"></div>
+    </div>
+
+    <div class="flex items-center space-x-4">
+      <div class="text-xs font-semibold text-slate-400 font-display uppercase tracking-widest border-r border-white/10 pr-4">
+        Slide <span id="slide-index-label" class="text-white font-extrabold text-sm">1</span> / 4
+      </div>
+      <a href="https://unique-muffin-74796f.netlify.app" target="_blank" class="hidden sm:flex items-center space-x-1.5 text-xs text-brand-jaipurPink font-bold border border-brand-jaipurPink/30 hover:border-brand-jaipurPink hover:bg-brand-jaipurPink/5 px-3 py-1.5 rounded-lg transition-all duration-300">
+        <i class="fa-solid fa-link"></i>
+        <span>Live App</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Slider Wrapper -->
+  <div class="flex-1 w-full overflow-hidden z-20">
+    <div class="slides-container" id="slides-track">
+      
+      <!-- SLIDE 1: PROBLEM -->
+      <section class="slide-page flex items-center justify-center px-6 md:px-16 py-6 overflow-y-auto custom-scroll">
+        <div class="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          
+          <!-- Slide Left Info -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center space-x-2 bg-rose-500/10 border border-rose-500/20 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wider text-rose-400 uppercase">
+              <i class="fa-solid fa-triangle-exclamation"></i>
+              <span>The Pain Point</span>
+            </div>
+            <h2 class="text-4xl md:text-5xl lg:text-6xl font-display font-extrabold text-white leading-tight">
+              Traditional Cardio is<br/>
+              <span class="gradient-text-jaipur">Lonelier & Boring.</span>
+            </h2>
+            <p class="text-slate-300 text-base md:text-lg leading-relaxed max-w-xl font-light">
+              Traditional running trackers treat training as a tedious chore of raw telemetry: heart rates, timers, and distance values. Lacking micro-incentives or a shared dynamic, <strong>over 60% of runners</strong> drop out within their first 30 days.
+            </p>
+            
+            <!-- Quick Stat Badges -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-2">
+              <div class="glass-card p-4 rounded-xl border border-white/5 relative overflow-hidden group">
+                <div class="absolute -right-3 -top-3 text-4xl text-rose-500/5 group-hover:scale-110 transition-transform duration-300"><i class="fa-solid fa-chart-line-down"></i></div>
+                <div class="text-rose-500 text-3xl font-display font-bold">60%+</div>
+                <div class="text-[11px] text-slate-400 font-semibold uppercase tracking-wider mt-1">30-Day Dropout</div>
+              </div>
+              <div class="glass-card p-4 rounded-xl border border-white/5 relative overflow-hidden group">
+                <div class="absolute -right-3 -top-3 text-4xl text-slate-500/5"><i class="fa-solid fa-user-slash"></i></div>
+                <div class="text-slate-200 text-3xl font-display font-bold">Isolated</div>
+                <div class="text-[11px] text-slate-400 font-semibold uppercase tracking-wider mt-1">Solo Training Grind</div>
+              </div>
+              <div class="glass-card p-4 rounded-xl border border-white/5 relative overflow-hidden col-span-2 sm:col-span-1 group">
+                <div class="absolute -right-3 -top-3 text-4xl text-slate-500/5"><i class="fa-solid fa-map"></i></div>
+                <div class="text-slate-200 text-3xl font-display font-bold">Static</div>
+                <div class="text-[11px] text-slate-400 font-semibold uppercase tracking-wider mt-1">Repetitive Routes</div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Slide Right Visual Component (Dropout Curve vs Gamified retention Chart Mockup) -->
+          <div class="lg:col-span-5 w-full max-w-md mx-auto lg:max-w-none glass-panel rounded-3xl p-6 md:p-8 relative border border-white/10 shadow-2xl">
+            <h3 class="font-display font-bold text-lg text-white mb-5 flex items-center justify-between">
+              <span class="flex items-center gap-2"><i class="fa-solid fa-chart-area text-rose-500"></i> Active Retention Curve</span>
+              <span class="text-[10px] text-rose-400 font-semibold bg-rose-500/10 px-2 py-0.5 rounded border border-rose-500/20">30-Day Comparison</span>
+            </h3>
+            
+            <!-- Graphic Chart Visualization using CSS grid and shapes -->
+            <div class="h-44 w-full flex items-end justify-between gap-2 border-b border-l border-white/10 pb-2 pl-2 relative">
+              <!-- Dropout Curve Line illustration -->
+              <svg class="absolute inset-0 w-full h-full pr-2 pt-2" viewBox="0 0 100 100" preserveAspectRatio="none">
+                <!-- Traditional App Curve -->
+                <path d="M 0 10 Q 30 75 100 85" fill="none" stroke="#EF4444" stroke-width="3" stroke-dasharray="3"/>
+                <!-- StreetWars Curve -->
+                <path d="M 0 10 Q 50 15 100 25" fill="none" stroke="#10B981" stroke-width="4"/>
+              </svg>
+              
+              <!-- Floating Annotations -->
+              <div class="absolute top-2 left-6 text-[10px] text-slate-400 font-semibold flex items-center gap-1">
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span> StreetWars (Gamified)
+              </div>
+              <div class="absolute bottom-6 left-6 text-[10px] text-slate-400 font-semibold flex items-center gap-1">
+                <span class="w-2 h-2 rounded-full bg-rose-500"></span> Traditional Apps (Numeric)
+              </div>
+            </div>
+            
+            <div class="mt-6 space-y-4">
+              <div class="flex items-start gap-3">
+                <div class="w-7 h-7 rounded-lg bg-rose-500/10 flex items-center justify-center text-rose-500 flex-shrink-0 mt-0.5"><i class="fa-solid fa-brain-circuit"></i></div>
+                <div>
+                  <h4 class="text-xs font-bold text-slate-200">The Core Friction</h4>
+                  <p class="text-[11px] text-slate-400 mt-0.5">Running feels like a target to complete rather than an adventure. Without micro-rewards, routines lose momentum.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+        </div>
+      </section>
+
+      <!-- SLIDE 2: PROPOSED SOLUTION & JOURNEY -->
+      <section class="slide-page flex items-center justify-center px-6 md:px-16 py-6 overflow-y-auto custom-scroll">
+        <div class="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          
+          <!-- Slide Left Info -->
+          <div class="lg:col-span-6 space-y-6">
+            <div class="inline-flex items-center space-x-2 bg-emerald-500/10 border border-emerald-500/20 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wider text-emerald-400 uppercase">
+              <i class="fa-solid fa-circle-check"></i>
+              <span>The Solution</span>
+            </div>
+            <h2 class="text-4xl md:text-5xl lg:text-6xl font-display font-extrabold text-white leading-tight">
+              Gamify Jaipur.<br/>
+              <span class="gradient-text-emerald">Claim Your Turf.</span>
+            </h2>
+            <p class="text-slate-300 text-base md:text-lg leading-relaxed max-w-xl font-light">
+              StreetWars V2 overlays a global multiplayer grid on your city streets. Every run maps directly to claims, transforming jogging into high-stakes strategic domination.
+            </p>
+            
+            <!-- Crew Badges -->
+            <div class="flex flex-wrap gap-2 pt-2">
+              <span class="text-[11px] font-bold px-3 py-1.5 rounded-full bg-blue-600/10 border border-blue-500/30 text-blue-400"><i class="fa-solid fa-shield-halved mr-1"></i> Cobalt Crew</span>
+              <span class="text-[11px] font-bold px-3 py-1.5 rounded-full bg-rose-600/10 border border-rose-500/30 text-rose-400"><i class="fa-solid fa-swords mr-1"></i> Crimson Crew</span>
+              <span class="text-[11px] font-bold px-3 py-1.5 rounded-full bg-emerald-600/10 border border-emerald-500/30 text-emerald-400"><i class="fa-solid fa-tree mr-1"></i> Forest Crew</span>
+              <span class="text-[11px] font-bold px-3 py-1.5 rounded-full bg-pink-600/10 border border-pink-500/30 text-brand-jaipurPink"><i class="fa-solid fa-fort-awesome mr-1"></i> Landmark Raid</span>
+            </div>
+          </div>
+          
+          <!-- Slide Right Visual Component (Interactive Hexagon Grid Mockup) -->
+          <div class="lg:col-span-6 w-full max-w-lg mx-auto lg:max-w-none glass-panel rounded-3xl p-6 md:p-8 relative border border-white/10 shadow-2xl">
+            <h3 class="font-display font-bold text-lg text-white mb-6 flex items-center justify-between">
+              <span class="flex items-center gap-2"><i class="fa-solid fa-map-location-dot text-emerald-400 animate-pulse"></i> Tactical Map Interface</span>
+              <span class="text-[10px] text-slate-400 font-mono">Jaipur / Hawa Mahal Sector</span>
+            </h3>
+            
+            <!-- Interactive Hex Grid visualization -->
+            <div class="aspect-video w-full rounded-2xl bg-[#090D1A] border border-white/5 overflow-hidden relative flex items-center justify-center">
+              
+              <!-- Draw some hexagons on screen using CSS grid and SVG shapes -->
+              <svg class="absolute inset-0 w-full h-full" viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
+                <!-- Hexagon grid cells filled with different colors -->
+                <!-- Hex 1: Claimed Blue -->
+                <polygon points="40,30 60,15 80,30 80,50 60,65 40,50" fill="rgba(59, 130, 246, 0.4)" stroke="#3B82F6" stroke-width="1.5" />
+                <!-- Hex 2: Claimed Pink -->
+                <polygon points="80,30 100,15 120,30 120,50 100,65 80,50" fill="rgba(236, 72, 153, 0.4)" stroke="#EC4899" stroke-width="1.5" />
+                <text x="100" y="43" fill="#FFF" font-family="Space Grotesk" font-weight="bold" font-size="6" text-anchor="middle">HAWA MAHAL</text>
+                <!-- Hex 3: Claimed Emerald -->
+                <polygon points="120,30 140,15 160,30 160,50 140,65 120,50" fill="rgba(16, 185, 129, 0.4)" stroke="#10B981" stroke-width="1.5" />
+                
+                <!-- Lower Row -->
+                <!-- Hex 4: Blue -->
+                <polygon points="60,65 80,50 100,65 100,85 80,100 60,85" fill="rgba(59, 130, 246, 0.2)" stroke="#3B82F6" stroke-width="1" />
+                <!-- Hex 5: Unclaimed -->
+                <polygon points="100,65 120,50 140,65 140,85 120,100 100,85" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1" stroke-dasharray="2" />
+                <!-- Hex 6: Emerald -->
+                <polygon points="140,65 160,50 180,65 180,85 160,100 140,85" fill="rgba(16, 185, 129, 0.1)" stroke="#10B981" stroke-width="1" />
+                
+                <!-- Run Path line overlay -->
+                <path d="M 50,45 L 90,32 L 100,40 L 115,28 L 130,45" fill="none" stroke="#FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="animate-pulse" />
+                <!-- Current Location Dot -->
+                <circle cx="130" cy="45" r="3" fill="#FFF" />
+                <circle cx="130" cy="45" r="7" fill="none" stroke="#FFF" stroke-width="1" class="animate-ping" />
+              </svg>
+              
+              <!-- Map Controls overlay (floating glass) -->
+              <div class="absolute bottom-3 left-3 bg-slate-950/70 border border-white/5 backdrop-blur-sm px-2.5 py-1.5 rounded-lg flex items-center space-x-2 text-[10px] text-slate-300">
+                <span class="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse"></span>
+                <span class="font-bold">Jaipur Grid Active</span>
+              </div>
+            </div>
+
+            <!-- Steps checklist below the graphic -->
+            <div class="grid grid-cols-2 gap-4 mt-6 text-left">
+              <div class="flex gap-2.5">
+                <div class="w-6 h-6 rounded-full bg-emerald-500/10 flex items-center justify-center text-emerald-400 font-bold text-xs flex-shrink-0 mt-0.5">1</div>
+                <div>
+                  <h4 class="text-xs font-bold text-slate-200">Start Activity</h4>
+                  <p class="text-[10px] text-slate-400 mt-0.5">Choose your target sector and run.</p>
+                </div>
+              </div>
+              <div class="flex gap-2.5">
+                <div class="w-6 h-6 rounded-full bg-emerald-500/10 flex items-center justify-center text-emerald-400 font-bold text-xs flex-shrink-0 mt-0.5">2</div>
+                <div>
+                  <h4 class="text-xs font-bold text-slate-200">Claim Territories</h4>
+                  <p class="text-[10px] text-slate-400 mt-0.5">GPS tracks claim blocks in real time.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+        </div>
+      </section>
+
+      <!-- SLIDE 3: TECH STACK -->
+      <section class="slide-page flex items-center justify-center px-6 md:px-16 py-6 overflow-y-auto custom-scroll">
+        <div class="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          
+          <!-- Slide Left Info -->
+          <div class="lg:col-span-6 space-y-6">
+            <div class="inline-flex items-center space-x-2 bg-blue-500/10 border border-blue-500/20 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wider text-blue-400 uppercase">
+              <i class="fa-solid fa-cubes"></i>
+              <span>Tech Stack</span>
+            </div>
+            <h2 class="text-4xl md:text-5xl lg:text-6xl font-display font-extrabold text-white leading-tight">
+              High-Scale<br/>
+              <span class="gradient-text-cobalt">Modern Architecture.</span>
+            </h2>
+            <p class="text-slate-300 text-base md:text-lg leading-relaxed max-w-xl font-light">
+              Designed as a modern mono-repo structure. High-performance offline calculations combined with serverless SQL backends keep latency low and sync metrics accurate.
+            </p>
+            
+            <div class="flex items-center gap-4 text-xs font-semibold text-slate-400 font-display">
+              <div class="flex items-center gap-1.5"><i class="fa-solid fa-server text-blue-500"></i> Serverless Core</div>
+              <div class="flex items-center gap-1.5"><i class="fa-solid fa-shield-check text-emerald-500"></i> Secured Authentication</div>
+            </div>
+          </div>
+          
+          <!-- Slide Right Stack Grid Diagram -->
+          <div class="lg:col-span-6 w-full max-w-lg mx-auto lg:max-w-none grid grid-cols-1 sm:grid-cols-2 gap-4">
+            
+            <!-- Mobile Client Card -->
+            <div class="glass-card p-5 rounded-2xl border border-white/5 relative overflow-hidden group">
+              <div class="absolute top-4 right-4 text-blue-500 text-xl"><i class="fa-brands fa-react"></i></div>
+              <h3 class="font-display font-bold text-slate-200 text-sm">Mobile App Client</h3>
+              <div class="flex flex-wrap gap-1.5 mt-2">
+                <span class="text-[9px] bg-slate-900 px-2 py-0.5 rounded text-slate-300 border border-white/5">React Native</span>
+                <span class="text-[9px] bg-slate-900 px-2 py-0.5 rounded text-slate-300 border border-white/5">Expo</span>
+                <span class="text-[9px] bg-slate-900 px-2 py-0.5 rounded text-slate-300 border border-white/5">Tailwind CSS</span>
+              </div>
+              <p class="text-[11px] text-slate-400 mt-3">Leverages background location tasks for energy-efficient route logging and overlay rendering.</p>
+            </div>
+            
+            <!-- Web Dashboard Card -->
+            <div class="glass-card p-5 rounded-2xl border border-white/5 relative overflow-hidden group">
+              <div class="absolute top-4 right-4 text-brand-jaipurPink text-xl"><i class="fa-solid fa-network-wired"></i></div>
+              <h3 class="font-display font-bold text-slate-200 text-sm">Web Dashboard</h3>
+              <div class="flex flex-wrap gap-1.5 mt-2">
+                <span class="text-[9px] bg-slate-900 px-2 py-0.5 rounded text-slate-300 border border-white/5">React Router v7</span>
+                <span class="text-[9px] bg-slate-900 px-2 py-0.5 rounded text-slate-300 border border-white/5">Vite</span>
+                <span class="text-[9px] bg-slate-900 px-2 py-0.5 rounded text-slate-300 border border-white/5">Chakra UI</span>
+              </div>
+              <p class="text-[11px] text-slate-400 mt-3">Interactive map dashboards for territory visualization and global leaderboard rankings.</p>
+            </div>
+            
+            <!-- Backend API Card -->
+            <div class="glass-card p-5 rounded-2xl border border-white/5 relative overflow-hidden group">
+              <div class="absolute top-4 right-4 text-emerald-500 text-xl"><i class="fa-solid fa-server"></i></div>
+              <h3 class="font-display font-bold text-slate-200 text-sm">Backend API Gateway</h3>
+              <div class="flex flex-wrap gap-1.5 mt-2">
+                <span class="text-[9px] bg-slate-900 px-2 py-0.5 rounded text-slate-300 border border-white/5">Hono Server</span>
+                <span class="text-[9px] bg-slate-900 px-2 py-0.5 rounded text-slate-300 border border-white/5">Node.js</span>
+                <span class="text-[9px] bg-slate-900 px-2 py-0.5 rounded text-slate-300 border border-white/5">Stripe</span>
+              </div>
+              <p class="text-[11px] text-slate-400 mt-3">High-concurrency framework for fast data writes, in-app purchases, and webhook triggers.</p>
+            </div>
+            
+            <!-- Data Layer Card -->
+            <div class="glass-card p-5 rounded-2xl border border-white/5 relative overflow-hidden group">
+              <div class="absolute top-4 right-4 text-violet-500 text-xl"><i class="fa-solid fa-database"></i></div>
+              <h3 class="font-display font-bold text-slate-200 text-sm">Database & Authentication</h3>
+              <div class="flex flex-wrap gap-1.5 mt-2">
+                <span class="text-[9px] bg-slate-900 px-2 py-0.5 rounded text-slate-300 border border-white/5">Neon Serverless SQL</span>
+                <span class="text-[9px] bg-slate-900 px-2 py-0.5 rounded text-slate-300 border border-white/5">Supabase Auth</span>
+              </div>
+              <p class="text-[11px] text-slate-400 mt-3">Highly secure and scalable DB managing grids, coordinates, user profiles, and logs.</p>
+            </div>
+            
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: TARGET AUDIENCE -->
+      <section class="slide-page flex items-center justify-center px-6 md:px-16 py-6 overflow-y-auto custom-scroll">
+        <div class="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          
+          <!-- Slide Left Info -->
+          <div class="lg:col-span-6 space-y-6">
+            <div class="inline-flex items-center space-x-2 bg-pink-500/10 border border-pink-500/20 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wider text-brand-jaipurPink uppercase">
+              <i class="fa-solid fa-users"></i>
+              <span>Target Audience</span>
+            </div>
+            <h2 class="text-4xl md:text-5xl lg:text-6xl font-display font-extrabold text-white leading-tight">
+              A Diverse,<br/>
+              <span class="gradient-text-jaipur">Engaged Market.</span>
+            </h2>
+            <p class="text-slate-300 text-base md:text-lg leading-relaxed max-w-xl font-light">
+              StreetWars V2 captures a high-leverage segment by merging running with community rivalry. We address casual athletes, fitness clubs, and gaming geeks alike.
+            </p>
+            
+            <div class="flex items-center gap-4 text-xs font-semibold text-slate-400 font-display">
+              <div class="flex items-center gap-1.5"><i class="fa-solid fa-compass text-pink-500"></i> Location-First UX</div>
+              <div class="flex items-center gap-1.5"><i class="fa-solid fa-people-group text-blue-500"></i> Multiplayer Crews</div>
+            </div>
+          </div>
+          
+          <!-- Slide Right Audience Grid Breakdown -->
+          <div class="lg:col-span-6 w-full max-w-lg mx-auto lg:max-w-none space-y-4">
+            
+            <!-- Segment 1 -->
+            <div class="glass-card p-5 rounded-2xl flex items-center justify-between group">
+              <div class="flex items-center gap-4">
+                <div class="w-12 h-12 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center text-xl group-hover:scale-110 transition-transform duration-300">
+                  <i class="fa-solid fa-person-running-fast"></i>
+                </div>
+                <div>
+                  <h4 class="font-display font-bold text-slate-200 text-sm">Casual & Bored Runners</h4>
+                  <p class="text-xs text-slate-400 mt-0.5">Need immediate gamified rewards to maintain their habits.</p>
+                </div>
+              </div>
+              <div class="text-right">
+                <span class="text-xs font-bold px-2.5 py-1.5 rounded-full bg-blue-500/15 text-blue-400">45%</span>
+              </div>
+            </div>
+            
+            <!-- Segment 2 -->
+            <div class="glass-card p-5 rounded-2xl flex items-center justify-between group">
+              <div class="flex items-center gap-4">
+                <div class="w-12 h-12 rounded-xl bg-rose-500/10 text-rose-400 flex items-center justify-center text-xl group-hover:scale-110 transition-transform duration-300">
+                  <i class="fa-solid fa-people-group"></i>
+                </div>
+                <div>
+                  <h4 class="font-display font-bold text-slate-200 text-sm">Running Crews & local Clubs</h4>
+                  <p class="text-xs text-slate-400 mt-0.5">Looking to coordinate challenges and rival local groups.</p>
+                </div>
+              </div>
+              <div class="text-right">
+                <span class="text-xs font-bold px-2.5 py-1.5 rounded-full bg-rose-500/15 text-rose-400">35%</span>
+              </div>
+            </div>
+            
+            <!-- Segment 3 -->
+            <div class="glass-card p-5 rounded-2xl flex items-center justify-between group">
+              <div class="flex items-center gap-4">
+                <div class="w-12 h-12 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center text-xl group-hover:scale-110 transition-transform duration-300">
+                  <i class="fa-solid fa-gamepad"></i>
+                </div>
+                <div>
+                  <h4 class="font-display font-bold text-slate-200 text-sm">Location-Based Gamers</h4>
+                  <p class="text-xs text-slate-400 mt-0.5">Enthusiasts of map capture dynamics and GPS strategies.</p>
+                </div>
+              </div>
+              <div class="text-right">
+                <span class="text-xs font-bold px-2.5 py-1.5 rounded-full bg-purple-500/15 text-purple-400">20%</span>
+              </div>
+            </div>
+            
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- Bottom Navigation Actions Footer -->
+  <footer class="w-full px-8 py-5 flex justify-between items-center z-30 border-t border-white/5 bg-[#05070F]/90 backdrop-blur-md">
+    <div class="flex items-center space-x-3">
+      <button onclick="prevSlide()" class="w-11 h-11 rounded-xl bg-slate-900 hover:bg-slate-800 border border-white/5 hover:border-white/10 active:bg-slate-900 flex items-center justify-center text-white transition-all">
+        <i class="fa-solid fa-arrow-left"></i>
+      </button>
+      <button onclick="nextSlide()" class="w-11 h-11 rounded-xl bg-gradient-to-r from-brand-cobalt to-brand-jaipurPink hover:opacity-90 active:scale-95 flex items-center justify-center text-white transition-all shadow-lg shadow-brand-cobalt/25">
+        <i class="fa-solid fa-arrow-right"></i>
+      </button>
+    </div>
+
+    <!-- Quick Tip & Shortcuts -->
+    <div class="hidden md:flex items-center gap-4 text-[10px] font-semibold text-slate-500 uppercase tracking-widest">
+      <span>Use <kbd class="px-1.5 py-0.5 rounded bg-slate-900 border border-white/10 text-slate-300">←</kbd> / <kbd class="px-1.5 py-0.5 rounded bg-slate-900 border border-white/10 text-slate-300">→</kbd> arrows or spacebar to control slides</span>
+    </div>
+
+    <!-- Right Quick Controls -->
+    <div class="flex items-center space-x-2">
+      <button onclick="toggleAutoplay()" id="autoplay-btn" class="text-[10px] font-bold tracking-wider text-slate-400 hover:text-white bg-slate-900/60 hover:bg-slate-800 border border-white/5 px-3 py-2 rounded-lg flex items-center space-x-1.5 transition-all">
+        <i class="fa-solid fa-play text-[8px]"></i>
+        <span>Autoplay</span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- Navigation Logic -->
+  <script>
+    let currentSlide = 1;
+    const totalSlides = 4;
+    let autoplayInterval = null;
+
+    function goToSlide(slideIndex) {
+      if (slideIndex < 1 || slideIndex > totalSlides) return;
+      
+      currentSlide = slideIndex;
+      const track = document.getElementById('slides-track');
+      
+      // Hardware-accelerated sliding translation
+      track.style.transform = `translateX(-${(currentSlide - 1) * 25}%)`;
+      
+      // Update Index label
+      document.getElementById('slide-index-label').innerText = currentSlide;
+      
+      // Update dots active classes
+      for (let i = 1; i <= totalSlides; i++) {
+        const dot = document.getElementById(`dot-${i}`);
+        if (i === currentSlide) {
+          dot.classList.add('active');
+        } else {
+          dot.classList.remove('active');
+        }
+      }
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides) {
+        goToSlide(currentSlide + 1);
+      } else {
+        goToSlide(1); // wrap around
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 1) {
+        goToSlide(currentSlide - 1);
+      } else {
+        goToSlide(totalSlides); // wrap around
+      }
+    }
+
+    // Autoplay Controls
+    function toggleAutoplay() {
+      const btn = document.getElementById('autoplay-btn');
+      if (autoplayInterval) {
+        clearInterval(autoplayInterval);
+        autoplayInterval = null;
+        btn.innerHTML = `<i class="fa-solid fa-play text-[8px]"></i><span>Autoplay</span>`;
+        btn.classList.remove('text-brand-jaipurPink', 'border-brand-jaipurPink/30');
+      } else {
+        autoplayInterval = setInterval(nextSlide, 5000);
+        btn.innerHTML = `<i class="fa-solid fa-pause text-[8px]"></i><span>Playing</span>`;
+        btn.classList.add('text-brand-jaipurPink', 'border-brand-jaipurPink/30');
+      }
+    }
+
+    // Keyboard Shortcuts
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        nextSlide();
+      } else if (e.key === 'ArrowLeft') {
+        prevSlide();
+      }
+    });
+  </script>
+</body>
+</html>
